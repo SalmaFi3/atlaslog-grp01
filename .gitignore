@@ -1,0 +1,78 @@
+# =====================================================================
+# .gitignore — AtlasLog GRP01
+# Objectif : empêcher l'ajout accidentel de secrets (cahier §9.3)
+# et de fichiers lourds ou inutiles.
+# Ce fichier NE remplace PAS le scan gitleaks : il réduit le risque.
+# =====================================================================
+
+# --- Clés privées et certificats avec clé (PKI, SSH, TLS) ---
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+id_rsa*
+id_ed25519*
+id_ecdsa*
+!*.pub
+# Les certificats publics (.crt) sont autorisés : ils ne contiennent pas de clé privée.
+
+# --- WireGuard : les fichiers de configuration contiennent la PrivateKey ---
+*.conf.wg
+wg*.conf
+privatekey
+*.privatekey
+# Publier un modèle avec la clé remplacée par <PRIVATE_KEY> : wg0.conf.example
+
+# --- Variables d'environnement et fichiers de secrets ---
+.env
+.env.*
+!.env.example
+*secret*
+*secrets*
+*password*
+*credentials*
+*.kdbx
+
+# --- Azure / cloud ---
+.azure/
+*.publishsettings
+azureProfile.json
+accessTokens.json
+msal_token_cache.*
+terraform.tfstate*
+*.tfvars
+
+# --- Codes de récupération (GitHub, Microsoft, etc.) ---
+*recovery-codes*
+*recovery_codes*
+
+# --- Fichiers lourds de VM et images mémoire ---
+*.vmdk
+*.vmem
+*.vmsn
+*.vmss
+*.nvram
+*.iso
+*.ova
+*.ovf
+*.raw
+*.lime
+*.dmp
+
+# --- Archives (l'archive finale atlas-groupe-01 est déposée hors dépôt) ---
+*.zip
+*.7z
+*.tar.gz
+
+# --- Systèmes et éditeurs ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+__pycache__/
