@@ -18,3 +18,5 @@ Pour chaque incident important : cause, impact, correction, preuve.
 | Date | Membre | Incident | Cause | Correction | Preuve |
 |---|---|---|---|---|---|
 | | | | | | |
+
+| 26/12/2026 | Membre 2 (Marwane Ouahid) | Incident : push direct sur main (bd0b529) contraire a la regle 2, corrige par la PR partie2/rangement-livrables-membre2 (rangement P1/P2/P3). Demo correlation SSH : exception temporaire 18:42:29-19:03:49 UTC (compte test.correlation, PC 10.100.0.65 uniquement, ignoreip fail2ban en memoire), etat initial retabli. Chrony pointe sur le DC 10.100.0.34. | ~3 h |
