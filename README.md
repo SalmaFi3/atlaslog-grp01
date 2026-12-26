@@ -10,7 +10,7 @@ Sécurisation de l'infrastructure hybride de la PME fictive AtlasLog : VM sur le
 | Membre | Rôle | Parties |
 |---|---|---|
 | Membre 1 — _Prénom Nom_ | _à compléter_ | _à compléter_ |
-| Membre 2 — _Prénom Nom_ | _à compléter_ | _à compléter_ |
+| Membre 2 — Marwane OUAHID | Systèmes et données |P2 Durcissement Linux, P3 Protection des données – VM atl-web-GRP01 (10.100.0.66) et atl-db-GRP01 (10.100.0.67) |
 | Membre 3 — _Prénom Nom_ | _à compléter_ | _à compléter_ |
 | Membre 4 — Salma Filahi | Cloud, SIEM et audit | Partie 6 (Azure), SIEM (challenge P1), synthèse des livrables |
 
