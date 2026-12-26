@@ -1,0 +1,31 @@
+18:    HOME_NET: "[10.100.0.0/24,192.168.70.0/24,192.168.80.0/24]"
+19:    #HOME_NET: "[192.168.0.0/16]"
+20:    #HOME_NET: "[10.0.0.0/8]"
+21:    #HOME_NET: "[172.16.0.0/12]"
+22:    #HOME_NET: "any"
+24:    EXTERNAL_NET: "!$HOME_NET"
+25:    #EXTERNAL_NET: "any"
+622:  - interface: ens33
+626:    cluster-id: 99
+700:  - interface: wg0
+701:    cluster-id: 98
+704:  - interface: ens34
+705:    cluster-id: 97
+708:  - interface: default
+715:  - interface: default
+770:    - interface: 0000:3b:00.0 # PCIe address of the NIC port
+809:    - interface: default
+827:  - interface: eth0
+854:  - interface: default
+1992: - interface: eth2
+2024: #- interface: eth3
+2029: - interface: default
+2034:  - interface: eth0
+2042:    cluster-id: 99
+2074:  #- interface: eth1
+2076:  #  cluster-id: 93
+2079:  - interface: default
+2204:default-rule-path: /etc/suricata/rules
+2206:rule-files:
+2207:  - local.rules
+2215:threshold-file: /etc/suricata/threshold.config

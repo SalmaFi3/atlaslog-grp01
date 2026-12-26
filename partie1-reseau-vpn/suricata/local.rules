@@ -1,0 +1,24 @@
+# =====================================================================
+# AtlasLog GRP01 - Regles Suricata personnalisees (Membre 1, bastion)
+# sid 1000001-1000005 : plage reservee aux regles locales (>= 1000000)
+# =====================================================================
+
+# R1 - Scan de ports Nmap SYN
+# Plus de 20 SYN (sans ACK) depuis une meme source en 10 s vers nos reseaux.
+alert tcp any any -> $HOME_NET any (msg:"GRP01 - Scan de ports TCP SYN (Nmap)"; flow:stateless; flags:S,12; threshold:type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:1000001; rev:1;)
+
+# R2 - Brute force SSH
+# Plus de 5 nouvelles connexions vers le port 22 depuis une meme source en 60 s.
+alert tcp any any -> $HOME_NET 22 (msg:"GRP01 - Brute force SSH"; flow:to_server; flags:S,12; threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000002; rev:1;)
+
+# R3 - Exfiltration HTTP sortante volumineuse
+# Une machine interne envoie plus de 5 Mo vers l'exterieur dans une seule connexion HTTP.
+alert tcp $HOME_NET any -> $EXTERNAL_NET [80,8080] (msg:"GRP01 - Exfiltration HTTP sortante (>5 Mo)"; flow:to_server,established; stream_size:client,>,5000000; threshold:type limit, track by_src, count 1, seconds 60; classtype:policy-violation; sid:1000003; rev:1;)
+
+# R4 - Balayage ICMP (ping sweep)
+# Plus de 10 echo request depuis une meme source en 10 s vers nos reseaux.
+alert icmp any any -> $HOME_NET any (msg:"GRP01 - Balayage ICMP (ping sweep)"; itype:8; threshold:type both, track by_src, count 10, seconds 10; classtype:attempted-recon; sid:1000004; rev:1;)
+
+# R5 - Acces a une page d'administration en HTTP clair
+# Toute requete HTTP dont l'URI contient /admin (identifiants exposes en clair).
+alert http any any -> any any (msg:"GRP01 - Acces HTTP a /admin"; flow:to_server,established; http.uri; content:"/admin"; nocase; classtype:web-application-attack; sid:1000005; rev:1;)
