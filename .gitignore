@@ -76,3 +76,18 @@ desktop.ini
 *.swp
 *~
 __pycache__/
+# --- Secrets : ne jamais versionner ---
+secrets-hors-depot/
+*secret*
+mdp-*.txt
+*.key
+*.pass
+authd.pass
+app.env
+*.img
+# --- Fichiers lourds / VM ---
+*.vmdk
+*.vmem
+*.vmx
+*.iso
+*.lck/
