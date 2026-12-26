@@ -1,0 +1,69 @@
+{
+    "name": "vnet-atlaslog-grp01",
+    "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/virtualNetworks/vnet-atlaslog-grp01",
+    "etag": "W/\"da2e3d29-d1de-46ce-97db-e25ed8153b8c\"",
+    "type": "Microsoft.Network/virtualNetworks",
+    "location": "spaincentral",
+    "tags": {
+        "projet": "atlaslog",
+        "groupe": "grp01"
+    },
+    "properties": {
+        "provisioningState": "Succeeded",
+        "resourceGuid": "7c82ebe1-4a33-4d78-ab4b-eae1504298cc",
+        "addressSpace": {
+            "addressPrefixes": [
+                "10.110.0.0/24"
+            ]
+        },
+        "privateEndpointVNetPolicies": "Disabled",
+        "subnets": [
+            {
+                "name": "snet-private-grp01",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/virtualNetworks/vnet-atlaslog-grp01/subnets/snet-private-grp01",
+                "etag": "W/\"da2e3d29-d1de-46ce-97db-e25ed8153b8c\"",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "addressPrefix": "10.110.0.64/26",
+                    "networkSecurityGroup": {
+                        "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01"
+                    },
+                    "delegations": [],
+                    "privateEndpointNetworkPolicies": "Disabled",
+                    "privateLinkServiceNetworkPolicies": "Enabled",
+                    "defaultOutboundAccess": false
+                },
+                "type": "Microsoft.Network/virtualNetworks/subnets"
+            },
+            {
+                "name": "snet-public-grp01",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/virtualNetworks/vnet-atlaslog-grp01/subnets/snet-public-grp01",
+                "etag": "W/\"da2e3d29-d1de-46ce-97db-e25ed8153b8c\"",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "addressPrefix": "10.110.0.0/26",
+                    "networkSecurityGroup": {
+                        "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-public-grp01"
+                    },
+                    "delegations": [],
+                    "privateEndpointNetworkPolicies": "Disabled",
+                    "privateLinkServiceNetworkPolicies": "Enabled",
+                    "defaultOutboundAccess": false
+                },
+                "type": "Microsoft.Network/virtualNetworks/subnets"
+            }
+        ],
+        "virtualNetworkPeerings": [],
+        "flowLogs": [
+            {
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/NetworkWatcherRG/providers/Microsoft.Network/networkWatchers/NetworkWatcher_spaincentral/flowLogs/fl-vnet-atlaslog-grp01"
+            }
+        ],
+        "enableDdosProtection": false,
+        "flowLogConfiguration": {
+            "flowLogGuid": "3be1d858-be6f-47f1-8022-b0a8c885b47a",
+            "enabledFlowLogCategories": 3882,
+            "forceFlowLogConfig": false
+        }
+    }
+}

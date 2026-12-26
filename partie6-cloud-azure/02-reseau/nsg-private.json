@@ -1,0 +1,244 @@
+{
+    "name": "nsg-private-grp01",
+    "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01",
+    "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+    "type": "Microsoft.Network/networkSecurityGroups",
+    "location": "spaincentral",
+    "tags": {
+        "projet": "atlaslog",
+        "groupe": "grp01"
+    },
+    "properties": {
+        "provisioningState": "Succeeded",
+        "resourceGuid": "1597f23e-2a2f-4df7-a11a-9181e16e8737",
+        "securityRules": [
+            {
+                "name": "Allow-PostgreSQL-FromPublic",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/securityRules/Allow-PostgreSQL-FromPublic",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "5432",
+                    "sourceAddressPrefix": "10.110.0.0/26",
+                    "destinationAddressPrefix": "10.110.0.64/26",
+                    "priority": 100,
+                    "description": "Web vers base uniquement",
+                    "protocol": "TCP",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "Allow-SSH-SiteAtlasLog",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/securityRules/Allow-SSH-SiteAtlasLog",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "22",
+                    "sourceAddressPrefix": "10.100.0.0/24",
+                    "destinationAddressPrefix": "10.110.0.64/26",
+                    "priority": 110,
+                    "description": "SSH depuis site AtlasLog (VPN)",
+                    "protocol": "TCP",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "Deny-All-Inbound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/securityRules/Deny-All-Inbound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "*",
+                    "priority": 4000,
+                    "description": "Neutralise AllowVnetInBound",
+                    "protocol": "*",
+                    "access": "Deny",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "Deny-Internet-Outbound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/securityRules/Deny-Internet-Outbound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/securityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "Internet",
+                    "priority": 4000,
+                    "description": "Anti-exfiltration",
+                    "protocol": "*",
+                    "access": "Deny",
+                    "direction": "Outbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            }
+        ],
+        "defaultSecurityRules": [
+            {
+                "name": "AllowVnetInBound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/defaultSecurityRules/AllowVnetInBound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "VirtualNetwork",
+                    "destinationAddressPrefix": "VirtualNetwork",
+                    "priority": 65000,
+                    "description": "Allow inbound traffic from all VMs in VNET",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "AllowAzureLoadBalancerInBound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/defaultSecurityRules/AllowAzureLoadBalancerInBound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "AzureLoadBalancer",
+                    "destinationAddressPrefix": "*",
+                    "priority": 65001,
+                    "description": "Allow inbound traffic from azure load balancer",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "DenyAllInBound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/defaultSecurityRules/DenyAllInBound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "*",
+                    "priority": 65500,
+                    "description": "Deny all inbound traffic",
+                    "protocol": "*",
+                    "access": "Deny",
+                    "direction": "Inbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "AllowVnetOutBound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/defaultSecurityRules/AllowVnetOutBound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "VirtualNetwork",
+                    "destinationAddressPrefix": "VirtualNetwork",
+                    "priority": 65000,
+                    "description": "Allow outbound traffic from all VMs to all VMs in VNET",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Outbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "AllowInternetOutBound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/defaultSecurityRules/AllowInternetOutBound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "Internet",
+                    "priority": 65001,
+                    "description": "Allow outbound traffic from all VMs to Internet",
+                    "protocol": "*",
+                    "access": "Allow",
+                    "direction": "Outbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            },
+            {
+                "name": "DenyAllOutBound",
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Network/networkSecurityGroups/nsg-private-grp01/defaultSecurityRules/DenyAllOutBound",
+                "etag": "W/\"8f24e36e-9adf-4b73-89c2-72e76e2d00e2\"",
+                "type": "Microsoft.Network/networkSecurityGroups/defaultSecurityRules",
+                "properties": {
+                    "provisioningState": "Succeeded",
+                    "sourcePortRange": "*",
+                    "destinationPortRange": "*",
+                    "sourceAddressPrefix": "*",
+                    "destinationAddressPrefix": "*",
+                    "priority": 65500,
+                    "description": "Deny all outbound traffic",
+                    "protocol": "*",
+                    "access": "Deny",
+                    "direction": "Outbound",
+                    "sourcePortRanges": [],
+                    "destinationPortRanges": [],
+                    "sourceAddressPrefixes": [],
+                    "destinationAddressPrefixes": []
+                }
+            }
+        ],
+        "subnets": [
+            {
+                "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/RG-ATLASLOG-GRP01/providers/Microsoft.Network/virtualNetworks/VNET-ATLASLOG-GRP01/subnets/SNET-PRIVATE-GRP01"
+            }
+        ]
+    }
+}
