@@ -1,0 +1,39 @@
+# Profil AppArmor AtlasLog pour nginx (reverse proxy vers gunicorn) - mode enforce
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nginx /usr/sbin/nginx {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/openssl>
+
+  capability chown,
+  capability dac_override,
+  capability net_bind_service,
+  capability setgid,
+  capability setuid,
+
+  network inet stream,
+  network inet6 stream,
+  network unix stream,
+  network unix dgram,
+
+  signal (send, receive) peer=nginx,
+  signal (receive) peer=unconfined,
+
+  /usr/sbin/nginx mr,
+  /usr/lib/nginx/modules/*.so mr,
+  /etc/nginx/** r,
+  /usr/share/nginx/** r,
+  /etc/ssl/** r,
+  /var/www/** r,
+  /run/nginx.pid rw,
+  /var/lib/nginx/ r,
+  /var/lib/nginx/** rwk,
+  /var/log/nginx/ r,
+  /var/log/nginx/*.log w,
+
+  deny /etc/atlaslog/** rwx,
+  deny /opt/atlaslog/** rwx,
+  deny /etc/shadow r,
+}

@@ -1,0 +1,3 @@
+#!/bin/bash
+set -a; . /etc/atlaslog/app.env; set +a
+exec python3 /opt/atlaslog/hash_password.py "$@"

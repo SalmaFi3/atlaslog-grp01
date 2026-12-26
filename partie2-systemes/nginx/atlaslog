@@ -1,0 +1,29 @@
+# HTTP : redirection permanente vers HTTPS
+server {
+    listen 80;
+    server_name atl-web-GRP01 atl-web-GRP01.grp01.atlaslog.local 10.100.0.66;
+    return 301 https://$host$request_uri;
+}
+
+# HTTPS : certificat signe par AtlasLog Issuing CA GRP01
+server {
+    listen 443 ssl;
+    server_name atl-web-GRP01 atl-web-GRP01.grp01.atlaslog.local 10.100.0.66;
+
+    ssl_certificate     /etc/ssl/atlaslog/atl-web-GRP01-fullchain.crt;
+    ssl_certificate_key /etc/ssl/atlaslog/atl-web-GRP01.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_tickets off;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    # TEST APPARMOR : route volontairement mal configuree
+    location = /export-test { alias /srv/atlaslog/confidentiel/export-clients.csv; }
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

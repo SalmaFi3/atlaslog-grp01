@@ -1,0 +1,23 @@
+#!/bin/bash
+# Sauvegarde 3-2-1 AtlasLog (atl-db) : dump PostgreSQL + configuration -> 2 depots restic chiffres
+#   Copie 1 : base de production (volume LUKS sdb)
+#   Copie 2 : depot local  /var/backups/restic-atlaslog (disque systeme sda)
+#   Copie 3 : depot distant sftp:backup-web (VM atl-web, compte svc-backup chroote)
+set -euo pipefail
+export RESTIC_PASSWORD_FILE=/root/.restic-atlaslog-pass
+export RESTIC_CACHE_DIR=/var/cache/restic
+DEPOTS=("/var/backups/restic-atlaslog" "sftp:backup-web:/restic-atlaslog")
+exec > >(tee -a /var/log/atlaslog-backup.log) 2>&1
+
+echo "=== $(date '+%F %T') Debut de la sauvegarde ==="
+if ! mountpoint -q /var/lib/postgresql; then
+  echo "ERREUR : volume chiffre ferme -> lancer d'abord : sudo atlaslog-unlock-db"; exit 1
+fi
+for D in "${DEPOTS[@]}"; do
+  echo "--- Depot : $D"
+  runuser -u postgres -- pg_dump -Fc atlaslog | restic -r "$D" backup --stdin --stdin-filename atlaslog.dump --tag atlaslog --host atl-db-GRP01 -q
+  restic -r "$D" backup /etc/postgresql /etc/crypttab /usr/local/sbin --tag config --host atl-db-GRP01 -q
+  restic -r "$D" forget --keep-daily 7 --keep-weekly 4 --keep-monthly 3 --prune -q
+  restic -r "$D" snapshots --compact | tail -n 4
+done
+echo "=== $(date '+%F %T') Sauvegarde terminee avec succes ==="
