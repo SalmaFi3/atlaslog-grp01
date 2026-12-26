@@ -1,0 +1,95 @@
+{
+    "identity": {
+        "userAssignedIdentities": {
+            "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-atlaslog-storage-grp01": {
+                "principalId": "<PRINCIPAL_ID>",
+                "tenantId": "<TENANT_ID>",
+                "clientId": "<CLIENT_ID>"
+            }
+        },
+        "type": "UserAssigned"
+    },
+    "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+    },
+    "kind": "StorageV2",
+    "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.Storage/storageAccounts/atlaslogdocsgrp01",
+    "name": "atlaslogdocsgrp01",
+    "type": "Microsoft.Storage/storageAccounts",
+    "location": "spaincentral",
+    "tags": {},
+    "properties": {
+        "dnsEndpointType": "Standard",
+        "defaultToOAuthAuthentication": true,
+        "publicNetworkAccess": "Disabled",
+        "keyPolicy": {
+            "keyExpirationPeriodInDays": 90
+        },
+        "keyCreationTime": {
+            "key1": "2026-11-29T14:04:47.4428654Z",
+            "key2": "2026-11-29T14:04:51.4602795Z"
+        },
+        "allowCrossTenantReplication": false,
+        "privateEndpointConnections": [],
+        "azureFilesIdentityBasedAuthentication": {
+            "directoryServiceOptions": "None"
+        },
+        "minimumTlsVersion": "TLS1_2",
+        "allowBlobPublicAccess": false,
+        "allowSharedKeyAccess": false,
+        "networkAcls": {
+            "resourceAccessRules": [],
+            "bypass": "AzureServices",
+            "virtualNetworkRules": [],
+            "ipRules": [
+                {
+                    "value": "<IP_PUBLIQUE_ADMIN>",
+                    "action": "Allow"
+                }
+            ],
+            "defaultAction": "Deny"
+        },
+        "supportsHttpsTrafficOnly": true,
+        "encryption": {
+            "identity": {
+                "userAssignedIdentity": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-atlaslog-storage-grp01"
+            },
+            "requireInfrastructureEncryption": false,
+            "keyvaultproperties": {
+                "currentVersionedKeyIdentifier": "https://kv-atlaslog-grp01.vault.azure.net/keys/cmk-atlaslog-docs-grp01/124bc35680bd427b8777803501af83e1",
+                "lastKeyRotationTimestamp": "2026-11-30T16:09:42.3590680Z",
+                "currentVersionedKeyExpirationTimestamp": "2027-11-30T13:49:33.0000000Z",
+                "keyvaulturi": "https://kv-atlaslog-grp01.vault.azure.net",
+                "keyname": "cmk-atlaslog-docs-grp01",
+                "keyversion": ""
+            },
+            "services": {
+                "file": {
+                    "keyType": "Account",
+                    "enabled": true,
+                    "lastEnabledTime": "2026-11-01T18:33:14.6210737Z"
+                },
+                "blob": {
+                    "keyType": "Account",
+                    "enabled": true,
+                    "lastEnabledTime": "2026-11-01T18:33:14.6210737Z"
+                }
+            },
+            "keySource": "Microsoft.Keyvault"
+        },
+        "accessTier": "Hot",
+        "provisioningState": "Succeeded",
+        "creationTime": "2026-11-01T18:33:14.5020686Z",
+        "primaryEndpoints": {
+            "dfs": "https://atlaslogdocsgrp01.dfs.core.windows.net/",
+            "web": "https://atlaslogdocsgrp01.z43.web.core.windows.net/",
+            "blob": "https://atlaslogdocsgrp01.blob.core.windows.net/",
+            "queue": "https://atlaslogdocsgrp01.queue.core.windows.net/",
+            "table": "https://atlaslogdocsgrp01.table.core.windows.net/",
+            "file": "https://atlaslogdocsgrp01.file.core.windows.net/"
+        },
+        "primaryLocation": "spaincentral",
+        "statusOfPrimary": "available"
+    }
+}

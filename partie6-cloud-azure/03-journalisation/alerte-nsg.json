@@ -1,0 +1,43 @@
+{
+    "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-atlaslog-grp01/providers/microsoft.insights/activitylogalerts/alert-nsg-rule-change-grp01",
+    "name": "alert-nsg-rule-change-grp01",
+    "type": "Microsoft.Insights/ActivityLogAlerts",
+    "location": "global",
+    "tags": {
+        "projet": "atlaslog",
+        "groupe": "grp01"
+    },
+    "properties": {
+        "scopes": [
+            "/subscriptions/<SUBSCRIPTION_ID>/resourcegroups/rg-atlaslog-grp01"
+        ],
+        "condition": {
+            "allOf": [
+                {
+                    "field": "category",
+                    "equals": "Administrative"
+                },
+                {
+                    "field": "operationName",
+                    "equals": "Microsoft.Network/networkSecurityGroups/securityRules/write"
+                },
+                {
+                    "field": "status",
+                    "containsAny": [
+                        "succeeded"
+                    ]
+                }
+            ]
+        },
+        "actions": {
+            "actionGroups": [
+                {
+                    "actionGroupId": "/subscriptions/<SUBSCRIPTION_ID>/resourcegroups/rg-atlaslog-grp01/providers/microsoft.insights/actiongroups/ag-atlaslog-grp01",
+                    "webhookProperties": {}
+                }
+            ]
+        },
+        "enabled": true,
+        "description": "Alerte si une règle NSG est créée ou modifiée"
+    }
+}
