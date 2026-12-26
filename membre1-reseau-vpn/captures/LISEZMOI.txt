@@ -1,0 +1,54 @@
+AtlasLog GRP01 - Membre 1 (Réseau & VPN) - Captures triées pour le rapport
+Tri du 26/12/2026. Les fichiers sont des COPIES renommées ; les dossiers d'origine "VPN" et "Kali" n'ont pas été modifiés.
+
+DOSSIERS
+  Partie1_Bastion              VM et compte nommé
+  Partie2_WireGuard_Tailscale  Hub WireGuard, tailnet, ACL, premier handshake
+  Durcissement_SSH             sshd_config commenté, mot de passe et root refusés
+  Partie3B_Tests               Tests inter-PC 3B.1 à 3B.7
+  Partie4-5_PKI                PKI reconstruite le 22/12 (Root CA hors ligne + Issuing CA + certificats)
+  Partie7_Suricata             Installation, configuration, règles, réglage des faux positifs
+  Partie8_Attaques             Attaques depuis Kali (R1 à R5) et détection
+  Integration_SIEM             Preuve de l'agent Wazuh connecté (nom exigé par le guide de Salma)
+  Partie9_nftables             Configuration, tests d'acceptation et de rejet, compteurs, persistance
+  Partie10_Segmentation        Réseaux virtuels et test d'isolation
+  Partie11_Inventaire          Inventaire, mises à jour, VMware 26H1u1, arbre des snapshots
+  Problemes_rencontres         Box (UDP entrant bloqué), boucle Tailscale/WireGuard, MTU
+Note : la partie 6 (HTTPS) est prouvée par 3B-4a et 3B-4b.
+
+NON REPRIS (obsolètes ou doublons)
+  Version GRP03 du 09/11 (le prompt affiche atl-vpn-GRP03) :
+    Debian installed successfully, VirtualBox summary panel1, connected using ssh, hostname fix,
+    ens both running, Interfaces réseau du bastion, Persistance du bastion après redémarrage,
+    Installation de WireGuard, Activation du routage IP sur le hub, Paires de clés WireGuard,
+    Configuration du hub WireGuard (v1 et v2), Service wg-quick@wg0, Routes vers les postes,
+    Configurations des pairs générées, Snapshot après mise en place du hub,
+    Réseaux virtuels VMware (NAT "WireGuard GRP03"), Règle pare-feu Windows UDP 51820,
+    the Status page with the WAN IP + the curl result
+  PKI GRP03 du 09/11 : 64 characters are identical, certificATE infos, Certificate created, SAN,
+    Chaîne racine → intermédiaire (pathlen), Clé de l'AC racine chiffrée / supprimée (apostrophe ’),
+    Émission des certificats (v0 et v1), openssl verify chaîne de confiance valide, Outils de la PKI
+  PKI GRP01 v1 du 16/12 (remplacée lors de la reconstruction du 22/12) :
+    Création de l'AC racine GRP01, Clé de l'AC racine chiffrée et arborescence,
+    Demande de certificat de l'AC intermédiaire, Signature de l'AC intermédiaire,
+    Chaîne racine → intermédiaire GRP01 vérifiée, VM sha256sum + Windows Get-FileHash,
+    Clé de l'AC racine GRP01 supprimée, Émission des certificats web et VPN GRP01,
+    CAPTURE 5.7, CAPTURE 5.8, openssl verify chaîne de confiance GRP01 valide,
+    Certificat de l'AC racine GRP01, Préparation du bundle TLS d'atl-web,
+    Bundle TLS chiffré (AES-256), part 6 final
+  Bonus OCSP abandonné : OCSP profile + responder certificate, OCSP test certificate good,
+    OCSP same certificate revoked, Responder certificate with OCSP Signing,
+    atl-web certificate reissued with the OCSP address
+  Doublons (version la plus récente ou la plus complète gardée) :
+    Admin SSH bastion → atl-web (key only), atl-web refused on the bastion's SSH (doublon de 3B-6),
+    Bastion ↔ atl-dc (handshake + ping), ping + tracert.webp (inclus dans 3B-2b),
+    Connexion par mot de passe et connexion root refusées (20/12), P1agent-wazuh-atl-vpn-connecte,
+    Suricata alert (sid 1000001, src Kali) de 14:56, Outils invités et système du bastion à jour,
+    Snapshots du bastion conformes à la politique
+
+À REPRENDRE (n'existent qu'en version GRP03)
+  Partie 1 : interfaces réseau du bastion (ip -br a) et persistance après redémarrage
+  Partie 2 : wireguard installé, routage IP activé, clés en 600, wg0.conf (clé privée masquée),
+             service wg-quick@wg0 actif et activé, port 51820 et routes vers les pairs
+  Partie 10 : réseaux virtuels VMware (Virtual Network Editor : VMnet1, VMnet2, VMnet3, VMnet8)
+  Intégration SIEM : agent-wazuh-suricata-evejson.png (ligne "Analyzing file: /var/log/suricata/eve.json")

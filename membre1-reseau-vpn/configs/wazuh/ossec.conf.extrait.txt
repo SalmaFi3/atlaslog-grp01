@@ -1,0 +1,21 @@
+188-<ossec_config>
+189-  <localfile>
+190:    <log_format>journald</log_format>
+191:    <location>journald</location>
+192-  </localfile>
+193-
+194-  <localfile>
+--
+207-<ossec_config>
+208-  <localfile>
+209:    <log_format>journald</log_format>
+210:    <location>journald</location>
+211-  </localfile>
+212-</ossec_config>
+213-
+--
+216-  <localfile>
+217-    <log_format>json</log_format>
+218:    <location>/var/log/suricata/eve.json</location>
+219-  </localfile>
+220-</ossec_config>
