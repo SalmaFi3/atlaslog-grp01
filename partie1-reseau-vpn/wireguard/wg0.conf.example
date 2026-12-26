@@ -1,0 +1,22 @@
+# Hub WireGuard atl-vpn-GRP01 - AtlasLog GRP01
+[Interface]
+# GRP01 : WireGuard dans Tailscale (MTU 1280) -> 1280 - 80 = 1200
+MTU = 1200
+Address = 10.100.0.2/24
+ListenPort = 51820
+PrivateKey = <PRIVATE_KEY>
+
+# PC Membre 2 - passerelle atl-web-GRP01 (web + db)
+[Peer]
+PublicKey = MMklI0TuCktrRS3W04YDLybWkxQuokHHlK5g9NpPogI=
+AllowedIPs = 10.100.0.64/27
+
+# PC Membre 3 - passerelle atl-dc-GRP01
+[Peer]
+PublicKey = M/cjm76f/d7jwCWnkboxUMKY3SfBk877VMxjxNV2aXA=
+AllowedIPs = 10.100.0.32/27, 10.100.0.96/27
+
+# PC Membre 4 - passerelle atl-siem-GRP01 (siem + cli)
+[Peer]
+PublicKey = v10jxRMOfeKs9Yr4DEG/eXOeN8HzszQDbXT9SRcc5QA=
+AllowedIPs = 10.100.0.3/32, 10.100.0.128/27, 10.100.0.160/27
