@@ -1,0 +1,2 @@
+# <target name>	<source device>		<key file>	<options>
+pgdata UUID=c3bfca73-aa8c-48e0-8562-cc92654317aa none luks,noauto
