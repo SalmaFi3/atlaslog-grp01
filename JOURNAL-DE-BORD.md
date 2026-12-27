@@ -5,6 +5,7 @@ Une ligne par séance de travail et par membre. Les entrées les plus récentes 
 
 | Date | Membre | Partie | Type | Description | Temps |
 |---|---|---|---|---|---|
+| 2026-12-27 | Salma Filahi | Systèmes (P2) | Réalisation | Dossier `partie2-systemes/atl-siem-GRP01/` ajouté : configurations SSH, sudo, noyau et auditd du durcissement réalisé les 20 et 21/12. | — |
 | 2026-12-27 | Salma Filahi | Virtualisation (P4) | Décision | Mise à jour de VMware du poste 4 abandonnée : accès au téléchargement sur le portail Broadcom non obtenu. Écart de socle à faire valider par l'enseignant. | — |
 | 2026-12-27 | Salma Filahi | SIEM (P1) | Réalisation | Dossier `siem/` rempli : configuration du manager Wazuh (clés masquées), règle de corrélation 100100, pare-feu, règles anti-boucle et source NTP d'`atl-siem-GRP01` (PR #12). Temps indiqué pour l'ensemble du travail sur le SIEM. | ~1 jour |
 | 2026-12-27 | Salma Filahi | Transverse | Décision | README : Mohamed Chraibi responsable de la partie 4 depuis le 27/12 (PR #13) ; classe corrigée en 3ACI INFO. | — |
