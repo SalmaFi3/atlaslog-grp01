@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 #  cis-check.sh - Verification de controles CIS Debian Linux (Level 1 Server)
-#  Projet integrateur AtlasLog - Membre 2 (Systemes & donnees) - GRPnn
+#  Projet integrateur AtlasLog - Membre 2 (Systemes & donnees) - GRP01
 #
 #  Usage   : sudo bash cis-check.sh
 #  Sorties : ecran + ~/cis-check-<hostname>.txt + ~/cis-check-<hostname>.csv
@@ -62,7 +62,14 @@ chk "2.1 Services"   "Synchronisation horaire active"           'systemctl is-ac
 chk "2.2 Services"   "Aucun service serveur inutile installe"   '! dpkg -l avahi-daemon cups rpcbind isc-dhcp-server slapd nfs-kernel-server vsftpd bind9 dovecot-core samba snmpd squid xinetd telnetd 2>/dev/null | grep -q "^ii"' 'echo "avahi cups rpcbind dhcp ldap nfs ftp dns mail samba snmp squid telnet : absents"'
 chk "2.3 Services"   "Aucun client non securise (telnet, rsh, ftp)" '! dpkg -l telnet rsh-client inetutils-telnet ftp 2>/dev/null | grep -q "^ii"' 'echo "telnet rsh ftp : absents"'
 # --- 3. Reseau -----------------------------------------------------------------
+if [[ $H == atl-web* ]] && ip link show wg0 >/dev/null 2>&1; then
+  # atl-web est la passerelle WireGuard du poste 2 : routage requis, limite par la chaine forward
+  N=$((N+1)); OK=$((OK+1))
+  printf '%-3s %-16s %-52s %-4s %s\n' "$N" "3.3 Reseau" "Routage IP desactive (ip_forward = 0)" "NA" "justifie : passerelle WireGuard, forward filtre" | tee -a "$TXT"
+  echo "$N;3.3 Reseau;Routage IP desactive (ip_forward = 0);NA;justifie : passerelle WireGuard, forward filtre par nftables" >> "$CSV"
+else
 chk "3.3 Reseau"     "Routage IP desactive (ip_forward = 0)"    "$(sysctl_eq net.ipv4.ip_forward 0)" 'sysctl net.ipv4.ip_forward'
+fi
 chk "3.3 Reseau"     "Redirections ICMP refusees"               "$(sysctl_eq net.ipv4.conf.all.accept_redirects 0)" 'sysctl net.ipv4.conf.all.accept_redirects'
 chk "3.3 Reseau"     "Envoi de redirections desactive"          "$(sysctl_eq net.ipv4.conf.all.send_redirects 0)" 'sysctl net.ipv4.conf.all.send_redirects'
 chk "3.3 Reseau"     "Paquets suspects journalises (log_martians)" "$(sysctl_eq net.ipv4.conf.all.log_martians 1)" 'sysctl net.ipv4.conf.all.log_martians'
@@ -104,7 +111,7 @@ chk "1.2 Mises a jour" "Mises a jour de securite automatiques"  'grep -q "Unatte
 
 {
 printf '%.0s-' {1..130}; echo
-echo "TOTAL : $N controles verifies - $OK conformes - $KO non conformes - $(( OK*100/N ))% de conformite"
+echo "TOTAL : $N controles verifies - $OK conformes ou justifies (NA) - $KO non conformes - $(( OK*100/N ))% de conformite"
 echo "Preuves : $TXT  et  $CSV"
 } | tee -a "$TXT"
 chown "$OWNER": "$TXT" "$CSV" 2>/dev/null || true

@@ -21,7 +21,8 @@ Responsable : Membre 2 — Marwane Ouahid (`ouahidmarwane`). Aucun secret dans c
 | `luks/postgresql-drop-in.conf` | `ConditionPathIsMountPoint` : PostgreSQL ne démarre pas sur un répertoire vide |
 | `sauvegardes/atlaslog-backup` | Export de la base et de la configuration vers les deux dépôts restic |
 | `sauvegardes/*.service`, `*.timer` | Sauvegarde planifiée chaque nuit à 02:00 |
-| `bcrypt/atlaslog-passwd` | Réinitialisation d'un mot de passe applicatif en bcrypt |
+| `bcrypt/atlaslog-passwd` | Réinitialisation d'un mot de passe applicatif en bcrypt (charge l'environnement puis appelle `hash_password.py`) |
+| `bcrypt/hash_password.py` | Script de hachage bcrypt (coût 12) ; identifiants de la base lus dans l'environnement |
 
 ## Chiffrement LUKS2
 

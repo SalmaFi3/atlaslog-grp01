@@ -1,0 +1,8 @@
+State  Recv-Q Send-Q                          Local Address:Port  Peer Address:PortProcess                                                                                        
+LISTEN 0      128                                   0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=84923,fd=6))                                                               
+LISTEN 0      2048                                127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=113207,fd=5),("gunicorn",pid=113206,fd=5),("gunicorn",pid=113204,fd=5))
+LISTEN 0      511                                   0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=176624,fd=5),("nginx",pid=84952,fd=5))                                    
+LISTEN 0      4096                   100.87.16.2%tailscale0:37466      0.0.0.0:*    users:(("tailscaled",pid=124650,fd=24))                                                       
+LISTEN 0      511                                   0.0.0.0:443        0.0.0.0:*    users:(("nginx",pid=176624,fd=10),("nginx",pid=84952,fd=10))                                  
+LISTEN 0      4096   [fd7a:115c:a1e0::ae37:1003]%tailscale0:59884         [::]:*    users:(("tailscaled",pid=124650,fd=26))                                                       
+LISTEN 0      128                                      [::]:22            [::]:*    users:(("sshd",pid=84923,fd=7))                                                               
