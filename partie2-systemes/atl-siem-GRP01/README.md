@@ -21,6 +21,7 @@ SSH et ufw étaient déjà durcis lors de l'audit « avant » : l'indice d'origi
 | `10-atlaslog.sudoers` | `/etc/sudoers.d/10-atlaslog` | sudo journalisé, 3 essais, délai de 5 minutes |
 | `99-zz-atlaslog.conf` | `/etc/sysctl.d/` | Paramètres du noyau |
 | `auditd-regles.txt` | Sortie de `auditctl -l` | Surveillance des comptes, de sudo, de SSH et de Wazuh |
+| `preuves/avant/` et `preuves/apres/` | `/var/log/lynis-report.dat` et sortie d'écran | Audits Lynis du 21/12/2026 (codes de couleur retirés des `.txt`, `.dat` non modifiés) |
 
 Le pare-feu de cette VM est dans `siem/pare-feu/`.
 
