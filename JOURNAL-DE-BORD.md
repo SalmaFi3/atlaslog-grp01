@@ -5,6 +5,12 @@ Une ligne par séance de travail et par membre. Les entrées les plus récentes 
 
 | Date | Membre | Partie | Type | Description | Temps |
 |---|---|---|---|---|---|
+| 2026-12-27 | Salma Filahi | Virtualisation (P4) | Test | Challenge Volatility 3 (2.28.2) sur un dump d'`atl-siem-GRP01` : processus témoin `temoin-GRP01` retrouvé (PID 2890, même heure que sur la VM), historique bash et connexions extraits, empreinte SHA-256 inchangée. Noyau 6.8.0-149 utilisé le temps du dump (symboles introuvables pour le 155), puis retiré. Les deux instantanés avec mémoire sont supprimés. | ~1 h 45 |
+| 2026-12-27 | Salma Filahi | Virtualisation (P4) | Incident | Après l'instantané pris VM allumée, coupure SSH et redémarrage d'`atl-siem-GRP01` sans arrêt propre vers 14:01 UTC. Lien possible, non établi. VM contrôlée : disque et paquets sains, 4 services actifs. | inclus |
+| 2026-12-27 | Salma Filahi | SIEM (P1) | Test | Synchronisation NTP du SIEM sur le contrôleur de domaine `10.100.0.34` confirmée à 14:04 UTC. | inclus |
+| 2026-12-27 | Salma Filahi | Virtualisation (P4) | Réalisation | Poste 4 : inventaire des VM relevé, `atl-siem-GRP01` ramenée de 11 à 3 instantanés après sauvegarde vérifiée (SHA-256, 131 fichiers, 0 différence), noms mis en conformité, ancien dossier vide retiré, VM contrôlée (7 services actifs). Registre et inventaire complétés. | ~1 h 30 |
+| 2026-12-27 | Salma Filahi | Virtualisation (P4) | Incident | `atl-siem-GRP01` repartie par erreur de l'instantané du 21/12 ; retour à `03-siem-complet-GRP01`, aucune perte constatée (détail ci-dessous). | inclus |
+| 2026-12-27 | Salma Filahi | Virtualisation (P4) | Décision | Mise à jour de VMware du poste 4 (17.6.1 vers 26H2) reportée : écart de socle ouvert, noté dans l'onglet Hyperviseurs. | — |
 | 2026-12-26 | Salma Filahi | Cloud (P6) | Réalisation | Dossier `partie6-cloud-azure/` rempli : exports JSON du portail (stockage, VNet, NSG, Log Analytics, alerte, Key Vault) et attributions de rôles, identifiants masqués ; synthèse des exigences, résumé Prowler avant/après, analyse du moindre privilège (PR #8 approuvée par Mohamed ; PR #9 fusionnée sans relecture, relecture demandée). | ~1 h 30 |
 | 2026-12-26 | Salma Filahi | Transverse | Réalisation | README complété : membres, comptes GitHub, rôles et VM, sections Nommage, Accès de l'enseignant et Fin de projet (PR #5). Scan gitleaks 8.30.1 sur tout l'historique, toutes branches : 9 commits, aucune fuite. | ~1 h |
 | 2026-12-26 | Salma Filahi | Transverse | Incident | Commit de la PR #5 enregistré avec un auteur non nominatif, et PR fusionnée avant relecture. Historique de `main` réécrit (contenu identique), membres invités à resynchroniser ; relecture demandée après coup. | inclus |
@@ -23,4 +29,5 @@ Pour chaque incident important : cause, impact, correction, preuve.
 
 | Date | Membre | Incident | Cause | Correction | Preuve |
 |---|---|---|---|---|---|
+| 2026-12-27 | Salma Filahi | `atl-siem-GRP01` repartie de l'instantané `01-dump-volatility-GRP01` (état du 21/12, alertes des 22 et 26/12 absentes) | Non établie ; probable « Go To » pendant le renommage des instantanés, vers 11:50 | Retour à `03-siem-complet-GRP01` le 27/12 de 12:00 à 12:03 UTC ; contrôle : 7 services actifs, règles anti-boucle présentes, alertes du 26/12 retrouvées | Captures 12-inc01 et 09-11g (rapport du Membre 4) |
 | 2026-12-26 | Salma Filahi | Auteur non nominatif sur un commit de `main` (PR #5) | Branche fusionnée avant que la correction de l'auteur soit poussée | Réécriture de `main` (commit refait au nom de Salma, 3 fusions rejouées, contenu vérifié identique), resynchronisation de chaque copie | `git log` : commit `8c19c76` au nom de Salma, `main` à `1e773e1` |
