@@ -1,29 +1,29 @@
 N;Domaine CIS;Controle;Resultat;Valeur observee
 1;1.1 Fichiers;Modules FS inutiles desactives (cramfs, hfs, udf...);OK;install /bin/false : cramfs freevxfs hfs hfsplus jffs2 udf
-2;1.1 Fichiers;/tmp sur une partition separee;OK;/dev/mapper/atl--db--GRPnn--vg-tmp
+2;1.1 Fichiers;/tmp sur une partition separee;OK;/dev/mapper/mouahid--vg-tmp
 3;1.1 Fichiers;/tmp monte avec nodev,nosuid,noexec;OK;rw,nosuid,nodev,noexec,relatime
 4;1.1 Fichiers;/dev/shm monte avec nodev,nosuid,noexec;OK;rw,nosuid,nodev,noexec,inode64
-5;1.1 Fichiers;/home separe, monte nodev,nosuid;OK;/dev/mapper/atl--db--GRPnn--vg-home rw,nosuid,nodev,relatime
-6;1.1 Fichiers;/var separe, monte nodev,nosuid;OK;/dev/mapper/atl--db--GRPnn--vg-var rw,nosuid,nodev,relatime
+5;1.1 Fichiers;/home separe, monte nodev,nosuid;OK;/dev/mapper/mouahid--vg-home rw,nosuid,nodev,relatime
+6;1.1 Fichiers;/var separe, monte nodev,nosuid;OK;/dev/mapper/mouahid--vg-var rw,nosuid,nodev,relatime
 7;1.1 Fichiers;Stockage USB (usb-storage) desactive;OK;install /bin/false
 8;1.4 Demarrage;Mot de passe GRUB defini;OK;set superusers="marwane.ouahid"
 9;1.4 Demarrage;grub.cfg : droits 600 ou plus stricts;OK;600 root:root
 10;1.5 Processus;ASLR active (randomize_va_space = 2);OK;kernel.randomize_va_space = 2
 11;1.5 Processus;ptrace restreint (yama.ptrace_scope >= 1);OK;kernel.yama.ptrace_scope = 1
 12;1.5 Processus;Core dumps SUID interdits (suid_dumpable=0);OK;fs.suid_dumpable = 0
-13;1.6 MAC;AppArmor active;OK;6 profiles are in enforce mode. 23 profiles are in complain 
+13;1.6 MAC;AppArmor active;OK;9 profiles are in enforce mode. 23 profiles are in complain 
 14;1.7 Bannieres;Banniere legale /etc/issue et /etc/issue.net;OK;# AtlasLog - Systeme prive / Private system #
 15;1.7 Bannieres;Bannieres sans fuite d info systeme (\m \r \s \v);OK;aucune sequence \m \r \s \v
-16;2.1 Services;Synchronisation horaire active;OK;Timezone=Africa/Casablanca NTPSynchronized=yes
+16;2.1 Services;Synchronisation horaire active;OK;Timezone=Etc/UTC NTPSynchronized=yes
 17;2.2 Services;Aucun service serveur inutile installe;OK;avahi cups rpcbind dhcp ldap nfs ftp dns mail samba snmp squ
 18;2.3 Services;Aucun client non securise (telnet, rsh, ftp);OK;telnet rsh ftp : absents
-19;3.3 Reseau;Routage IP desactive (ip_forward = 0);OK;net.ipv4.ip_forward = 0
+19;3.3 Reseau;Routage IP desactive (ip_forward = 0);NA;justifie : passerelle WireGuard, forward filtre par nftables
 20;3.3 Reseau;Redirections ICMP refusees;OK;net.ipv4.conf.all.accept_redirects = 0
 21;3.3 Reseau;Envoi de redirections desactive;OK;net.ipv4.conf.all.send_redirects = 0
 22;3.3 Reseau;Paquets suspects journalises (log_martians);OK;net.ipv4.conf.all.log_martians = 1
 23;3.3 Reseau;Filtrage du chemin inverse (rp_filter = 1);OK;net.ipv4.conf.all.rp_filter = 1
 24;3.3 Reseau;Protection SYN flood (tcp_syncookies = 1);OK;net.ipv4.tcp_syncookies = 1
-25;4 Pare-feu;Pare-feu local actif en deny-by-default;KO;
+25;4 Pare-feu;Pare-feu local actif en deny-by-default;OK;
 26;5.1 Cron;/etc/crontab : 600 root;OK;600 root:root
 27;5.1 Cron;Repertoires cron : 700 root;OK;/etc/cron.d 700 /etc/cron.daily 700
 28;5.2 SSH;sshd_config : 600 root;OK;600 root:root
@@ -45,8 +45,8 @@ N;Domaine CIS;Controle;Resultat;Valeur observee
 44;5.4 Comptes;Deconnexion shell inactif (TMOUT <= 900);OK;TMOUT=900
 45;5.4 Comptes;Aucun compte sans mot de passe;OK;comptes sans mot de passe : 0
 46;5.4 Comptes;Seul root a l UID 0;OK;root
-47;6.1 Integrite;AIDE installe avec une base de reference;OK;aide.db aide.db.new
-48;6.2 Journaux;Journal systemd persistant;OK;17M
+47;6.1 Integrite;AIDE installe avec une base de reference;OK;10_aide_rootrules_cache aide.db aide.db.new
+48;6.2 Journaux;Journal systemd persistant;OK;38M
 49;6.3 Audit;auditd installe et actif;OK;active
 50;6.3 Audit;Audit des comptes (passwd, shadow, group);OK;4 regles identity
 51;6.3 Audit;Audit sudoers et commandes privilegiees;OK;3 regles
