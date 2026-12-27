@@ -5,7 +5,8 @@ Une ligne par séance de travail et par membre. Les entrées les plus récentes 
 
 | Date | Membre | Partie | Type | Description | Temps |
 |---|---|---|---|---|---|
-| 2026-12-27 | Salma Filahi | SIEM (P1) | Réalisation | Dossier `siem/` rempli : configuration du manager Wazuh (clés masquées), règle de corrélation 100100, pare-feu, règles anti-boucle et source NTP d'`atl-siem-GRP01` (PR #12). | à préciser |
+| 2026-12-27 | Salma Filahi | Virtualisation (P4) | Décision | Mise à jour de VMware du poste 4 abandonnée : accès au téléchargement sur le portail Broadcom non obtenu. Écart de socle à faire valider par l'enseignant. | — |
+| 2026-12-27 | Salma Filahi | SIEM (P1) | Réalisation | Dossier `siem/` rempli : configuration du manager Wazuh (clés masquées), règle de corrélation 100100, pare-feu, règles anti-boucle et source NTP d'`atl-siem-GRP01` (PR #12). Temps indiqué pour l'ensemble du travail sur le SIEM. | ~1 jour |
 | 2026-12-27 | Salma Filahi | Transverse | Décision | README : Mohamed Chraibi responsable de la partie 4 depuis le 27/12 (PR #13) ; classe corrigée en 3ACI INFO. | — |
 | 2026-12-27 | Salma Filahi | Transverse | Incident | PR #11, #12 et #13 fusionnées sans relecture, les autres membres n'étant pas joignables. Relecture a posteriori à demander à Mohamed (#11, #13) et à Marwane (#12). | — |
 | 2026-12-27 | Salma Filahi | Virtualisation (P4) | Test | Challenge Volatility 3 (2.28.2) sur un dump d'`atl-siem-GRP01` : processus témoin `temoin-GRP01` retrouvé (PID 2890, même heure que sur la VM), historique bash et connexions extraits, empreinte SHA-256 inchangée. Noyau 6.8.0-149 utilisé le temps du dump (symboles introuvables pour le 155), puis retiré. Les deux instantanés avec mémoire sont supprimés. | ~1 h 45 |
