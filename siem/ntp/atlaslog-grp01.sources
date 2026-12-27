@@ -1,0 +1,3 @@
+# atl-siem-GRP01 : /etc/chrony/sources.d/atlaslog-grp01.sources
+# 10.100.0.34 = atl-dc-GRP01 ; le fichier doit être lisible par chronyd (chmod 644)
+server 10.100.0.34 iburst prefer

@@ -1,0 +1,3 @@
+# atl-siem-GRP01 : /var/ossec/api/configuration/api.yaml, lignes actives (27/12/2026)
+# API limitée à la machine locale
+host: ['127.0.0.1']
