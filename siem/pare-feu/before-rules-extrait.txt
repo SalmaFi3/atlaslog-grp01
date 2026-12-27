@@ -1,0 +1,8 @@
+# atl-siem-GRP01 : extrait de /etc/ufw/before.rules (27/12/2026)
+# À placer avant la règle conntrack ESTABLISHED,RELATED
+
+# GRP01 : anti-boucle - Tailscale (UDP 41641) interdit dans WireGuard (avant conntrack)
+-A ufw-before-input -i wg0 -p udp --dport 41641 -j DROP
+-A ufw-before-input -i wg0 -p udp --sport 41641 -j DROP
+-A ufw-before-output -o wg0 -p udp --sport 41641 -j DROP
+-A ufw-before-output -o wg0 -p udp --dport 41641 -j DROP

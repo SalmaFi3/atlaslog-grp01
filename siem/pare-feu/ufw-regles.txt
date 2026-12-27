@@ -1,0 +1,13 @@
+# atl-siem-GRP01 : sudo ufw status verbose (27/12/2026)
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    192.168.222.1              # SSH admin salma.filahi (poste via NAT)
+1514,1515/tcp              ALLOW IN    10.100.0.0/24              # Agents Wazuh GRP01
+
+Anywhere                   DENY OUT    41641/udp on wg0           # Anti-boucle: Tailscale interdit dans WireGuard
+Anywhere (v6)              DENY OUT    41641/udp (v6) on wg0      # Anti-boucle: Tailscale interdit dans WireGuard
