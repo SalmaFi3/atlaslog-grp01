@@ -9,10 +9,10 @@ Sécurisation de l'infrastructure hybride de la PME fictive AtlasLog : VM sur le
 
 | Membre | Compte GitHub | Rôle | Parties | VM hébergées |
 |---|---|---|---|---|
-| Membre 1 — Mohamed Chraibi | `chraibimo` | Responsable réseau et VPN | Partie 1 (PKI, WireGuard, Suricata, nftables, matrice de flux) ; inventaire des VM de son poste (contribution à la partie 4) | `atl-vpn-GRP01` |
+| Membre 1 — Mohamed Chraibi | `chraibimo` | Responsable réseau et VPN | Partie 1 (PKI, WireGuard, Suricata, nftables, matrice de flux) ; partie 4 (virtualisation) depuis le 27/12/2026 | `atl-vpn-GRP01` |
 | Membre 2 — Marwane Ouahid | `ouahidmarwane` | Responsable systèmes et données | Parties 2 et 3 (durcissement Linux, Lynis, SSH, AppArmor, LUKS, bcrypt, sauvegardes 3-2-1) | `atl-web-GRP01`, `atl-db-GRP01` |
 | Membre 3 — Aymen Karkouri Idrissi | `IdrissiAymen` | Responsable identité | Partie 5 (Active Directory durci, PingCastle, BloodHound, IAM Entra ID en moindre privilège) | `atl-dc-GRP01` |
-| Membre 4 — Salma Filahi | `SalmaFi3` | Responsable cloud et audit | Partie 6 (Azure), SIEM (challenge P1), partie 4 (virtualisation), synthèse des livrables | `atl-siem-GRP01` |
+| Membre 4 — Salma Filahi | `SalmaFi3` | Responsable cloud et audit | Partie 6 (Azure), SIEM (challenge P1), synthèse des livrables ; contribution à la partie 4 (poste 4, analyse Volatility 3) | `atl-siem-GRP01` |
 
 La répartition des rôles est également indiquée dans le dossier d'architecture (cahier §5.1).
 
