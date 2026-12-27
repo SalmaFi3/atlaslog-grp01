@@ -2,7 +2,7 @@
 # =============================================================================
 #  harden.sh - Durcissement des VM Linux AtlasLog (Debian 13 "Trixie")
 #  Projet integrateur - Securite des infrastructures et Cloud - Mundiapolis
-#  Auteur : Marwane Ouahid (Membre 2 - Systemes & donnees) - GRPnn
+#  Auteur : Marwane Ouahid (Membre 2 - Systemes & donnees) - GRP01
 #
 #  Usage   : sudo bash harden.sh          (depuis le compte admin prenom.nom)
 #  Journal : /var/log/harden-atlaslog.log

@@ -43,8 +43,12 @@ if [[ $ROLE == web ]]; then
     iifname \"ens36\" oifname \"wg0\" ip saddr $DB ip daddr 10.100.0.34 meta l4proto { tcp, udp } th dport 53 counter accept comment \"F09 atl-db -> DNS atl-dc\"
     iifname \"ens36\" oifname \"wg0\" ip saddr $DB ip daddr 10.100.0.34 udp dport 123 counter accept comment \"F10 atl-db -> NTP atl-dc\"
     ip saddr $PROJET ip daddr $PROJET icmp type echo-request limit rate 5/second counter accept comment \"F16 ping a travers le tunnel\""
+  # Tailscale ne doit jamais etre route dans le tunnel WireGuard qu'il transporte (incident du 22/12)
+  REGLES_OUTPUT="
+    oifname \"wg0\" udp sport 41641 counter drop comment \"Anti-boucle Tailscale dans WireGuard\""
 else
   REGLES_FORWARD=""
+  REGLES_OUTPUT=""
   REGLES_ROLE="
     ip saddr $WEB tcp dport 5432 counter accept comment \"F05 PostgreSQL depuis atl-web uniquement\"
     ip saddr { $BASTION, $HOTE_M2 } tcp dport 22 counter accept comment \"F02 F21 SSH administration\""
@@ -86,6 +90,7 @@ $REGLES_FORWARD
 
   chain output {
     type filter hook output priority filter; policy accept;
+$REGLES_OUTPUT
   }
 }
 EOF
