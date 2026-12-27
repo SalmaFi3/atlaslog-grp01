@@ -1,6 +1,6 @@
 # AtlasLog — Projet intégrateur GRP01
 
-Projet intégrateur du module **Sécurité des infrastructures et Cloud** (2ACI INFO, 2026-2027).
+Projet intégrateur du module **Sécurité des infrastructures et Cloud** (3ACI INFO, 2026-2027).
 Sécurisation de l'infrastructure hybride de la PME fictive AtlasLog : VM sur les postes des membres + compte cloud Microsoft Azure.
 
 > **Dépôt privé.** Il contient les configurations, les scripts et la documentation du groupe (cahier des charges §5.2).
