@@ -1,0 +1,5 @@
+# AtlasLog GRP01 - sudo restreint et journalise
+# Seul le groupe sudo est autorise (regle %sudo de /etc/sudoers)
+Defaults logfile="/var/log/sudo.log"
+Defaults passwd_tries=3
+Defaults timestamp_timeout=5

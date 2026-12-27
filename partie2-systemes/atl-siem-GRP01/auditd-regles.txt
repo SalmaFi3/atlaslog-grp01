@@ -1,0 +1,9 @@
+# atl-siem-GRP01 : sudo auditctl -l (27/12/2026)
+-w /etc/passwd -p wa -k identite
+-w /etc/shadow -p wa -k identite
+-w /etc/group -p wa -k identite
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d -p wa -k sudoers
+-w /etc/ssh/sshd_config -p wa -k ssh
+-w /etc/ssh/sshd_config.d -p wa -k ssh
+-w /var/ossec/etc -p wa -k wazuh
